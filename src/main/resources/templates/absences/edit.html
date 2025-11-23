@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <title>Modifier l'Absence</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>Modifier l'Absence
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/absences/edit/{id}(id=${absence.id})}"
+                          th:object="${absence}" method="post">
+                        <div class="mb-3">
+                            <label for="date" class="form-label">Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="date"
+                                   th:field="*{date}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="etudiant" class="form-label">Étudiant <span class="text-danger">*</span></label>
+                            <select class="form-control" id="etudiant" th:field="*{etudiant}" required>
+                                <option value="">Sélectionner un étudiant</option>
+                                <option th:each="etudiant : ${etudiants}"
+                                        th:value="${etudiant.id}"
+                                        th:text="${etudiant.nomComplet} + ' - ' + ${etudiant.classe.nom}"
+                                        th:selected="${absence.etudiant != null and absence.etudiant.id == etudiant.id}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="motif" class="form-label">Motif de l'absence</label>
+                            <textarea class="form-control" id="motif" th:field="*{motif}"
+                                      rows="3" placeholder="Raison de l'absence..."></textarea>
+                        </div>
+
+                        <div class="mb-3 form-check form-switch">
+                            <input type="checkbox" class="form-check-input" id="justifie"
+                                   th:field="*{justifie}" role="switch">
+                            <label class="form-check-label" for="justifie">Absence justifiée</label>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a th:href="@{/absences}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Annuler
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save me-1"></i>Modifier
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
